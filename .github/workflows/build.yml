@@ -1,0 +1,42 @@
+name: build-ipa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build unsigned
+        run: |
+          xcodebuild clean archive \
+            -project KhalidGame.xcodeproj \
+            -scheme KhalidGame \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/KhalidGame.xcarchive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/KhalidGame.xcarchive/Products/Applications/KhalidGame.app build/Payload/
+          cd build && zip -r KhalidGame.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: KhalidGame-ipa
+          path: build/KhalidGame.ipa
+          retention-days: 30
