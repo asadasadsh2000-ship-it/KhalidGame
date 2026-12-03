@@ -1,0 +1,45 @@
+import UIKit
+
+class GameViewController: UIViewController {
+    let scoreLabel = UILabel()
+    let titleLabel = UILabel()
+    var board = BoardView()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor(red: 0.08, green: 0.09, blue: 0.15, alpha: 1)
+
+        titleLabel.text = "Khalid Game"
+        titleLabel.font = .boldSystemFont(ofSize: 32)
+        titleLabel.textColor = .white
+        titleLabel.textAlignment = .center
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(titleLabel)
+
+        scoreLabel.text = "Счёт: 0"
+        scoreLabel.font = .systemFont(ofSize: 20, weight: .medium)
+        scoreLabel.textColor = .systemYellow
+        scoreLabel.textAlignment = .center
+        scoreLabel.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scoreLabel)
+
+        board.translatesAutoresizingMaskIntoConstraints = false
+        board.onScore = { [weak self] s in self?.scoreLabel.text = "Счёт: \(s)" }
+        view.addSubview(board)
+
+        NSLayoutConstraint.activate([
+            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+
+            scoreLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
+            scoreLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            scoreLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+
+            board.topAnchor.constraint(equalTo: scoreLabel.bottomAnchor, constant: 12),
+            board.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
+            board.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
+            board.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -8)
+        ])
+    }
+}
